@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>海岸阿美語打怪 RPG — 五年級部落小勇士的五關詞彙試煉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Geist+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta base palette + traditional Amis woven textile warmth */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --terracotta-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents (Amis woven red, millet gold, Pacific jade) */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd4;
+      --on-secondary-container: #5c3f11;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e6;
+      --on-error-container: #7f1d1d;
+
+      /* Colored-pencil illustration tones */
+      --pencil-fur-dark: #4b382f;
+      --pencil-fur-mid: #785b4a;
+      --pencil-boar: #634436;
+      --pencil-snake: #3f6d4e;
+      --pencil-snake-gold: #c99238;
+      --pencil-bear: #2d2522;
+      --pencil-leopard: #cf9642;
+      --pencil-spirit: #2a5c5a;
+      --pencil-sky: #4a7a8c;
+      --pencil-skin: #e5b895;
+      --pencil-ivory: #f5ebd9;
+      --pencil-leaf: #5d8a55;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Radii */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.09);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle hand-drawn paper grain overlay using CSS radial texture with named tokens */
+    body {
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--primary-container) 0%, transparent 45%),
+        radial-gradient(circle at 86% 84%, var(--tertiary-container) 0%, transparent 42%);
+      background-attachment: fixed;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Ceremonial Header */
+    .tribe-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (Terracotta pill silhouette) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.2rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-1px);
+    }
+
+    .btn-tertiary {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-ghost-danger {
+      background-color: transparent;
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost-danger:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+    .btn-ghost-danger.is-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Ornament Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-block: var(--space-xs);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* HUD Arch Cards (Terracotta signature treatment) */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-md) 0.9rem;
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--terracotta-border);
+    }
+
+    .hud-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .hud-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .hud-sub {
+      font-size: 0.78rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .hp-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .hp-fill.is-low {
+      background-color: var(--error);
+    }
+
+    .hp-fill.is-mid {
+      background-color: var(--secondary);
+    }
+
+    /* 5-Stage Expedition Map Strip */
+    .stage-map {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .stage-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: var(--surface-paper);
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .stage-node.is-current {
+      background: var(--primary-container);
+      border-color: var(--terracotta-border);
+      color: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .stage-node.is-cleared {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .stage-node-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .stage-node.is-current .stage-node-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .stage-node.is-cleared .stage-node-badge {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .stage-node-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.25;
+    }
+
+    .stage-node-sub {
+      font-size: 0.74rem;
+      opacity: 0.85;
+    }
+
+    /* Woven Textile Border Strip */
+    .woven-trim {
+      width: 100%;
+      height: 18px;
+      display: block;
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    /* Main Arena & Mode Container */
+    .stage-panel {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow-raised);
+      overflow: hidden;
+    }
+
+    .arena-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 0;
+    }
+
+    /* Colored-Pencil Visual Battle Stage */
+    .battle-canvas {
+      position: relative;
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-right: var(--warm-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 410px;
+    }
+
+    .stage-banner-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-ochre {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Combatants Stage */
+    .duel-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-sm);
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      min-height: 240px;
+      overflow: hidden;
+    }
+
+    .combatant-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      position: relative;
+      z-index: 2;
+    }
+
+    .svg-actor {
+      width: 100%;
+      max-width: 168px;
+      height: 148px;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .svg-actor.hero-shoot {
+      animation: heroAttack 520ms var(--ease-out);
+    }
+
+    .svg-actor.hero-hurt {
+      animation: shakeHurt 450ms var(--ease-out);
+    }
+
+    .svg-actor.monster-hit {
+      animation: monsterHurt 480ms var(--ease-out);
+    }
+
+    .svg-actor.monster-lunge {
+      animation: monsterAttack 460ms var(--ease-out);
+    }
+
+    @keyframes heroAttack {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(14px) scale(1.05); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    @keyframes monsterAttack {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(-22px) scale(1.06); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    @keyframes monsterHurt {
+      0% { transform: translateX(0); filter: brightness(1); }
+      25% { transform: translateX(10px) rotate(3deg); filter: brightness(1.25); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      100% { transform: translateX(0); filter: brightness(1); }
+    }
+
+    @keyframes shakeHurt {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      55% { transform: translateX(7px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Sacred Arrow & Flute FX Layer */
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .flying-arrow {
+      position: absolute;
+      left: 28%;
+      top: 44%;
+      width: 96px;
+      height: 28px;
+      opacity: 0;
+    }
+
+    .flying-arrow.is-firing {
+      animation: arrowFly 540ms var(--ease-out) forwards;
+    }
+
+    @keyframes arrowFly {
+      0% { opacity: 0; transform: translateX(0) scale(0.8); }
+      20% { opacity: 1; transform: translateX(20px) scale(1.05); }
+      85% { opacity: 1; transform: translateX(155px) scale(1); }
+      100% { opacity: 0; transform: translateX(180px) scale(0.9); }
+    }
+
+    .flute-notes {
+      position: absolute;
+      left: 24%;
+      top: 22%;
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 1rem;
+      opacity: 0;
+    }
+
+    .flute-notes.is-playing {
+      animation: floatUpNote 750ms var(--ease-out) forwards;
+    }
+
+    @keyframes floatUpNote {
+      0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+      30% { opacity: 1; transform: translateY(-6px) scale(1.05); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1); }
+    }
+
+    .float-dmg {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      opacity: 0;
+    }
+
+    .float-dmg.is-monster {
+      right: 14%;
+      top: 18%;
+      background: var(--primary);
+      color: var(--on-primary);
+      animation: popFloat 950ms var(--ease-out) forwards;
+    }
+
+    .float-dmg.is-hero {
+      left: 14%;
+      top: 18%;
+      background: var(--error);
+      color: var(--on-error);
+      animation: popFloat 950ms var(--ease-out) forwards;
+    }
+
+    @keyframes popFloat {
+      0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+      25% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+      80% { opacity: 1; transform: translateY(-16px) scale(1); }
+      100% { opacity: 0; transform: translateY(-26px) scale(0.95); }
+    }
+
+    .actor-meta {
+      width: 100%;
+      text-align: center;
+    }
+
+    .actor-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .actor-hp-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    /* Pouch / Quick Items Strip inside Battle Canvas */
+    .pouch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    .pouch-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .pouch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--emerald-border);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .pouch-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .pouch-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .passive-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Question Panel */
+    .quiz-panel {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-paper);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .amis-highlight {
+      color: var(--primary);
+      font-style: italic;
+      padding: 0 4px;
+      border-bottom: 2px solid var(--terracotta-border);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 54px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded-lg);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      box-shadow: var(--soft-shadow);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Feedback Callout */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .feedback-box.is-win {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .feedback-box.is-loss {
+      background: var(--error-container);
+      border-color: var(--terracotta-border);
+      color: var(--on-error-container);
+    }
+
+    .feedback-box.is-blessing {
+      background: var(--secondary-container);
+      border-color: var(--data-3);
+      color: var(--on-secondary-container);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .feedback-detail {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* Tribal Workshop (Shop) View */
+    .workshop-view {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .workshop-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background: var(--primary-container);
+      border: 1px solid var(--terracotta-border);
+    }
+
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .shop-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .shop-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .shop-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .shop-name {
+      margin: 2px 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .shop-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .shop-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    .price-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--secondary);
+    }
+
+    /* Summary & Codex Views */
+    .summary-view {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .summary-hero {
+      text-align: center;
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .word-table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-paper);
+    }
+
+    table.word-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    table.word-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.7rem 1rem;
+      border-bottom: var(--warm-hairline);
+    }
+
+    table.word-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: var(--warm-hairline);
+    }
+
+    table.word-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Codex Collapsible Drawer */
+    .codex-panel {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .codex-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .codex-item.is-locked {
+      opacity: 0.65;
+      background: var(--surface-container);
+    }
+
+    .codex-word {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .codex-meaning {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .source-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-lg);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .arena-layout {
+        grid-template-columns: 1fr;
+      }
+      .battle-canvas {
+        border-right: none;
+        border-bottom: var(--warm-hairline);
+        min-height: 340px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hud-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stage-map {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        padding: var(--space-sm);
+      }
+      .stage-node-sub {
+        display: none;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .workshop-view,
+      .summary-view {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Global SVG Filters & Woven Pattern Definitions (Colored-pencil texture + Amis diamond pattern) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="pencil-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <pattern id="amis-weave" width="44" height="18" patternUnits="userSpaceOnUse">
+        <rect width="44" height="18" fill="var(--on-surface)" />
+        <rect y="2" width="44" height="2" fill="var(--primary)" />
+        <rect y="14" width="44" height="2" fill="var(--primary)" />
+        <polygon points="11,3 19,9 11,15 3,9" fill="var(--surface-paper)" />
+        <polygon points="11,5.5 15.5,9 11,12.5 6.5,9" fill="var(--primary)" />
+        <polygon points="33,3 41,9 33,15 25,9" fill="var(--data-3)" />
+        <polygon points="33,5.5 37.5,9 33,12.5 28.5,9" fill="var(--tertiary)" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <main class="page-grid">
+    <!-- Top Header -->
+    <header class="tribe-header">
+      <div class="brand-block">
+        <span class="kicker">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          國小五年級本土語探索任務 · 海岸阿美語
+        </span>
+        <h1 class="title">海岸阿美語<em>打怪</em> RPG</h1>
+        <p class="subtitle">吹奏獵笛、拉滿神弓，用 20 個海岸阿美語單字擊退五關山林守護魔物！</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" id="btn-sound" onclick="toggleSound()">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span id="sound-label">獵笛音效：開</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-codex" onclick="toggleCodex()">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span>單字圖鑑 (<span id="codex-count">0</span>/20)</span>
+        </button>
+        <button type="button" class="btn btn-ghost-danger" id="btn-reset" onclick="handleResetClick(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>重新冒險</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HUD Metrics (Terracotta Arch Cards) -->
+    <section class="hud-grid" aria-label="勇士冒險狀態">
+      <div class="arch-card is-featured">
+        <span class="hud-label">
+          <i data-lucide="heart" aria-hidden="true"></i>
+          小勇士生命值
+        </span>
+        <div class="hud-value" id="hud-hp">100 / 100</div>
+        <div class="hp-track" aria-hidden="true">
+          <div class="hp-fill" id="hud-hp-bar" style="width: 100%;"></div>
+        </div>
+        <span class="hud-sub" id="hud-revive-status">尚無復活護符</span>
+      </div>
+
+      <div class="arch-card">
+        <span class="hud-label">
+          <i data-lucide="coins" aria-hidden="true"></i>
+          貝珠 / 小米金幣
+        </span>
+        <div class="hud-value" id="hud-coins">15</div>
+        <span class="hud-sub">答對與過關可獲得</span>
+      </div>
+
+      <div class="arch-card">
+        <span class="hud-label">
+          <i data-lucide="swords" aria-hidden="true"></i>
+          神箭攻擊力
+        </span>
+        <div class="hud-value" id="hud-atk">25</div>
+        <span class="hud-sub" id="hud-streak">連擊數：0</span>
+      </div>
+
+      <div class="arch-card">
+        <span class="hud-label">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          試煉進度
+        </span>
+        <div class="hud-value" id="hud-stage">第 1 / 5 關</div>
+        <span class="hud-sub" id="hud-mastered">已掌握 0 / 20 詞</span>
+      </div>
+    </section>
+
+    <!-- 5-Stage Expedition Map -->
+    <nav class="stage-map" aria-label="五關冒險路線" id="stage-map"></nav>
+
+    <!-- Optional Encountered Vocabulary Codex Drawer -->
+    <section class="codex-panel is-hidden" id="codex-panel" aria-label="單字圖鑑">
+      <div class="stage-banner-row">
+        <div>
+          <h2 style="margin:0; font-family:var(--font-headline); font-size:var(--headline-size);">部落單字圖鑑（已遇見單字）</h2>
+          <p class="subtitle">只要在戰鬥中遇見並作答過的海岸阿美語單字，就會記錄在這裡供你複習。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleCodex()">收合圖鑑</button>
+      </div>
+      <div class="codex-grid" id="codex-grid"></div>
+    </section>
+
+    <!-- Primary Stage Panel (Battle / Workshop / Summary) -->
+    <section class="stage-panel" aria-live="polite">
+      <svg class="woven-trim" viewBox="0 0 880 18" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="880" height="18" fill="url(#amis-weave)" />
+      </svg>
+
+      <!-- VIEW 1: BATTLE ARENA -->
+      <div class="arena-layout" id="view-battle">
+        <!-- Left: Hand-Drawn Colored Pencil Combat Stage -->
+        <div class="battle-canvas">
+          <div class="stage-banner-row">
+            <span class="badge-emerald" id="battle-stage-tag">第 1 關 · 山林小徑</span>
+            <span class="badge-ochre" id="battle-monster-atk">怪物反擊力：15 HP</span>
+          </div>
+
+          <div class="duel-stage">
+            <!-- Hero Actor -->
+            <div class="combatant-box">
+              <div class="svg-actor" id="hero-actor" aria-hidden="true">
+                <svg viewBox="0 0 180 160" width="100%" height="100%" filter="url(#pencil-sketch)">
+                  <!-- Ground shadow -->
+                  <ellipse cx="86" cy="146" rx="46" ry="8" fill="var(--surface-container-high)" />
+                  <!-- Quiver on back -->
+                  <path d="M52,70 L40,98 L54,102 L65,74 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2.2" />
+                  <line x1="46" y1="62" x2="51" y2="73" stroke="var(--primary)" stroke-width="2.5" />
+                  <line x1="53" y1="59" x2="56" y2="72" stroke="var(--tertiary)" stroke-width="2.5" />
+                  <!-- Legs -->
+                  <path d="M72,118 L68,142 M94,118 L99,142" stroke="var(--pencil-skin)" stroke-width="8" stroke-linecap="round" />
+                  <path d="M64,142 L74,142 M95,142 L106,142" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+                  <!-- Traditional Amis skirt / kilt -->
+                  <path d="M64,98 L104,98 L110,122 L59,122 Z" fill="var(--on-surface)" stroke="var(--on-surface)" stroke-width="2" />
+                  <path d="M61,116 L108,116" stroke="var(--primary)" stroke-width="3.5" />
+                  <!-- Woven Red Tunic -->
+                  <path d="M62,68 L106,68 L104,100 L64,100 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.3" />
+                  <!-- Diamond totem chest stripe -->
+                  <polygon points="84,74 92,83 84,92 76,83" fill="var(--surface-paper)" stroke="var(--on-surface)" stroke-width="1.5" />
+                  <polygon points="84,78 88,83 84,88 80,83" fill="var(--data-3)" />
+                  <!-- Head & Face -->
+                  <circle cx="84" cy="46" r="21" fill="var(--pencil-skin)" stroke="var(--on-surface)" stroke-width="2.3" />
+                  <!-- Hair & Feathered Headband -->
+                  <path d="M62,44 C62,25 106,25 106,44 C102,34 66,34 62,44 Z" fill="var(--pencil-fur-dark)" stroke="var(--on-surface)" stroke-width="2" />
+                  <rect x="62" y="34" width="44" height="7" rx="3" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.8" />
+                  <path d="M68,34 L62,15 C68,18 72,26 72,34 Z" fill="var(--surface-paper)" stroke="var(--on-surface)" stroke-width="1.8" />
+                  <path d="M65,24 L62,15" stroke="var(--primary)" stroke-width="3" />
+                  <!-- Eyes & Smile -->
+                  <circle cx="77" cy="48" r="2.3" fill="var(--on-surface)" />
+                  <circle cx="92" cy="48" r="2.3" fill="var(--on-surface)" />
+                  <path d="M80,55 Q84,58 89,55" fill="none" stroke="var(--on-surface)" stroke-width="1.8" stroke-linecap="round" />
+                  <!-- Arms holding Hunting Flute & Bow -->
+                  <path d="M104,76 L124,68" stroke="var(--pencil-skin)" stroke-width="6.5" stroke-linecap="round" />
+                  <!-- Bamboo Hunting Flute -->
+                  <line x1="94" y1="56" x2="128" y2="62" stroke="var(--data-3)" stroke-width="4.5" stroke-linecap="round" />
+                  <!-- Sacred Bow -->
+                  <path d="M126,42 Q148,78 126,114" fill="none" stroke="var(--secondary)" stroke-width="3.5" stroke-linecap="round" />
+                  <line x1="126" y1="42" x2="126" y2="114" stroke="var(--on-surface-variant)" stroke-width="1.4" />
+                </svg>
+              </div>
+              <div class="actor-meta">
+                <div class="actor-name">部落小勇士（你）</div>
+                <div class="actor-hp-row">
+                  <span>HP</span>
+                  <span id="stage-hero-hp">100 / 100</span>
+                </div>
+                <div class="hp-track">
+                  <div class="hp-fill" id="stage-hero-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monster Actor -->
+            <div class="combatant-box">
+              <div class="svg-actor" id="monster-actor" aria-hidden="true"></div>
+              <div class="actor-meta">
+                <div class="actor-name" id="stage-monster-name">狂奔山豬</div>
+                <div class="actor-hp-row">
+                  <span>HP</span>
+                  <span id="stage-monster-hp">80 / 80</span>
+                </div>
+                <div class="hp-track">
+                  <div class="hp-fill is-low" id="stage-monster-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FX Layer (Flute Notes, Sacred Arrow, Floating Numbers) -->
+            <div class="fx-layer" id="fx-layer" aria-hidden="true">
+              <div class="flute-notes" id="fx-flute">♪ ♫ 吹奏獵笛</div>
+              <svg class="flying-arrow" id="fx-arrow" viewBox="0 0 100 28">
+                <line x1="6" y1="14" x2="84" y2="14" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+                <polygon points="82,6 98,14 82,22" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.5" />
+                <path d="M8,14 L2,7 M8,14 L2,21" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Warrior Pouch (Quick Consumables & Passive Gear) -->
+          <div class="pouch-bar">
+            <div class="pouch-items">
+              <button type="button" class="pouch-btn" id="btn-use-water" onclick="useHealItem('water')">
+                <span>💧 山泉水 (+30 HP)</span>
+                <span id="pouch-water-count">×0</span>
+              </button>
+              <button type="button" class="pouch-btn" id="btn-use-millet" onclick="useHealItem('millet')">
+                <span>🏺 小米甘露 (+60 HP)</span>
+                <span id="pouch-millet-count">×0</span>
+              </button>
+            </div>
+            <div class="passive-badges" id="pouch-passives"></div>
+          </div>
+        </div>
+
+        <!-- Right: 4-Choice Quiz Area -->
+        <div class="quiz-panel">
+          <div>
+            <div class="question-header">
+              <span class="kicker" id="q-category">詞彙試煉 · 數字與親人</span>
+              <span class="badge-ochre" id="q-counter">本關第 1 題</span>
+            </div>
+            <div class="ornament-rule">◆ 選擇正確的意思，吹笛射箭 ◆</div>
+            <h2 class="question-text" id="q-text">載入題目中…</h2>
+          </div>
+
+          <div class="options-grid" id="options-grid"></div>
+
+          <div class="feedback-box is-hidden" id="feedback-box">
+            <p class="feedback-title" id="feedback-title"></p>
+            <p class="feedback-detail" id="feedback-detail"></p>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-xs);">
+              <button type="button" class="btn btn-primary" id="btn-next-turn" onclick="nextTurn()">繼續戰鬥</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: TRIBAL WORKSHOP (SHOP) -->
+      <div class="workshop-view is-hidden" id="view-workshop">
+        <div class="workshop-banner">
+          <div>
+            <span class="kicker">部落工坊 · 戰利品補給站</span>
+            <h2 style="margin:4px 0; font-family:var(--font-headline); font-size:var(--headline-size);" id="workshop-heading">
+              恭喜擊退魔物！歡迎來到部落工坊
+            </h2>
+            <p class="subtitle" id="workshop-sub">使用貝珠與小米金幣補強生命、強化神箭，或向長老祈求復活護佑。</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <span class="badge-ochre" id="workshop-coins-badge">目前金幣：0 枚</span>
+            <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="proceedToNextStage()">
+              <span>前往下一關試煉</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="shop-toast" class="feedback-box is-win is-hidden"></div>
+
+        <div class="workshop-grid" id="shop-grid"></div>
+      </div>
+
+      <!-- VIEW 3: FINAL SCORE / GAME OVER SUMMARY -->
+      <div class="summary-view is-hidden" id="view-summary">
+        <div class="summary-hero" id="summary-hero"></div>
+        <div class="summary-stats" id="summary-stats"></div>
+        <div>
+          <h3 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:var(--headline-size);">
+            20 題海岸阿美語單字學習結算表
+          </h3>
+          <div class="word-table-wrap">
+            <table class="word-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>海岸阿美語</th>
+                  <th>正確意思</th>
+                  <th>類別</th>
+                  <th>試煉表現</th>
+                </tr>
+              </thead>
+              <tbody id="summary-word-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md);" id="summary-actions"></div>
+      </div>
+
+      <svg class="woven-trim" viewBox="0 0 880 18" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="880" height="18" fill="url(#amis-weave)" />
+      </svg>
+    </section>
+
+    <footer class="source-footer">
+      單字題庫來源：《海岸阿美語_單字測驗題庫_20題 (1).csv》 · 專為國小五年級本土語互動學習設計
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       1. SOURCE DATA: 20 Coastal Amis Questions (verbatim from CSV)
+       Using backtick template literals to safely guard apostrophes (wa'ay, loma')
+       ============================================================ */
+    const VOCAB_BANK = [
+      { id: 1,  word: `cecay`,  meaning: `一`,   category: `數字與親人`, question: `海岸阿美語「cecay」的意思是什麼？`, distractors: [`二`, `三`, `四`] },
+      { id: 2,  word: `tosa`,   meaning: `二`,   category: `數字與親人`, question: `海岸阿美語「tosa」的意思是什麼？`, distractors: [`一`, `三`, `五`] },
+      { id: 3,  word: `mama`,   meaning: `爸爸`, category: `數字與親人`, question: `海岸阿美語「mama」是指哪一位親人？`, distractors: [`媽媽`, `哥哥`, `姊姊`] },
+      { id: 4,  word: `ina`,    meaning: `媽媽`, category: `數字與親人`, question: `海岸阿美語「ina」是指哪一位親人？`, distractors: [`爸爸`, `弟弟`, `妹妹`] },
+      { id: 5,  word: `singsi`, meaning: `老師`, category: `職業與身體`, question: `海岸阿美語「singsi」是指什麼職業或身分？`, distractors: [`醫生`, `警察`, `學生`] },
+      { id: 6,  word: `ising`,  meaning: `醫生`, category: `職業與身體`, question: `海岸阿美語「ising」是指什麼職業？`, distractors: [`老師`, `校長`, `警察`] },
+      { id: 7,  word: `kamay`,  meaning: `手`,   category: `職業與身體`, question: `海岸阿美語「kamay」是指身體的哪個部位？`, distractors: [`腳`, `眼睛`, `耳朵`] },
+      { id: 8,  word: `mata`,   meaning: `眼睛`, category: `職業與身體`, question: `海岸阿美語「mata」是指身體的哪個部位？`, distractors: [`鼻子`, `嘴巴`, `耳朵`] },
+      { id: 9,  word: `ngoyos`, meaning: `嘴巴`, category: `身體與動物`, question: `海岸阿美語「ngoyos」是指身體的哪個部位？`, distractors: [`眼睛`, `手`, `腳`] },
+      { id: 10, word: `wa'ay`,  meaning: `腳`,   category: `身體與動物`, question: `海岸阿美語「wa'ay」是指身體的哪個部位？`, distractors: [`手`, `頭`, `臉`] },
+      { id: 11, word: `fafoy`,  meaning: `豬`,   category: `身體與動物`, question: `海岸阿美語「fafoy」是指哪種動物？`, distractors: [`狗`, `貓`, `羊`] },
+      { id: 12, word: `waco`,   meaning: `狗`,   category: `身體與動物`, question: `海岸阿美語「waco」是指哪種動物？`, distractors: [`貓`, `豬`, `鳥`] },
+      { id: 13, word: `posi`,   meaning: `貓`,   category: `生靈與文具`, question: `海岸阿美語「posi」是指哪種動物？`, distractors: [`狗`, `魚`, `鳥`] },
+      { id: 14, word: `foting`, meaning: `魚`,   category: `生靈與文具`, question: `海岸阿美語「foting」是指什麼？`, distractors: [`鳥`, `雞`, `鴨`] },
+      { id: 15, word: `codad`,  meaning: `書`,   category: `生靈與文具`, question: `海岸阿美語「codad」是指什麼物品？`, distractors: [`筆`, `桌子`, `椅子`] },
+      { id: 16, word: `impic`,  meaning: `筆`,   category: `生靈與文具`, question: `海岸阿美語「impic」是指什麼物品？`, distractors: [`書`, `紙張`, `橡皮擦`] },
+      { id: 17, word: `cidal`,  meaning: `太陽`, category: `自然與家園`, question: `海岸阿美語「cidal」是指什麼自然景觀？`, distractors: [`月亮`, `星星`, `彩虹`] },
+      { id: 18, word: `folad`,  meaning: `月亮`, category: `自然與家園`, question: `海岸阿美語「folad」是指什麼？`, distractors: [`太陽`, `星星`, `雲`] },
+      { id: 19, word: `nanom`,  meaning: `水`,   category: `自然與家園`, question: `海岸阿美語「nanom」是指什麼？`, distractors: [`飯`, `湯`, `酒`] },
+      { id: 20, word: `loma'`,  meaning: `家`,   category: `自然與家園`, question: `海岸阿美語「loma'」是指什麼地方？`, distractors: [`學校`, `道路`, `商店`] }
+    ];
+
+    /* ============================================================
+       2. FIVE RPG STAGES & MONSTERS
+       ============================================================ */
+    const STAGES = [
+      {
+        id: 1,
+        name: `山豬`,
+        fullTitle: `狂奔山豬`,
+        place: `山林小徑`,
+        maxHp: 80,
+        atk: 15,
+        clearBonus: 25,
+        wordIds: [1, 2, 3, 4],
+        monsterKey: `boar`
+      },
+      {
+        id: 2,
+        name: `百步蛇`,
+        fullTitle: `百步蛇`,
+        place: `巨石溪谷`,
+        maxHp: 100,
+        atk: 18,
+        clearBonus: 35,
+        wordIds: [5, 6, 7, 8],
+        monsterKey: `snake`
+      },
+      {
+        id: 3,
+        name: `黑熊`,
+        fullTitle: `台灣黑熊`,
+        place: `古木深林`,
+        maxHp: 120,
+        atk: 20,
+        clearBonus: 45,
+        wordIds: [9, 10, 11, 12],
+        monsterKey: `bear`
+      },
+      {
+        id: 4,
+        name: `雲豹`,
+        fullTitle: `迷霧雲豹`,
+        place: `奇峰稜線`,
+        maxHp: 140,
+        atk: 22,
+        clearBonus: 55,
+        wordIds: [13, 14, 15, 16],
+        monsterKey: `leopard`
+      },
+      {
+        id: 5,
+        name: `祖靈守護神`,
+        fullTitle: `祖靈試煉守護神`,
+        place: `聖山祭壇`,
+        maxHp: 160,
+        atk: 25,
+        clearBonus: 80,
+        wordIds: [17, 18, 19, 20],
+        monsterKey: `spirit`
+      }
+    ];
+
+    /* ============================================================
+       3. TRIBAL WORKSHOP (SHOP) ITEMS
+       ============================================================ */
+    const SHOP_ITEMS = [
+      {
+        id: `water`,
+        category: `回血補給`,
+        name: `山泉水`,
+        price: 25,
+        desc: `來自海岸山脈的清冽泉水，可在戰鬥中飲用回復 +30 HP。`,
+        effectLabel: `+30 HP（行囊補給）`,
+        maxOwned: 9
+      },
+      {
+        id: `millet`,
+        category: `回血補給`,
+        name: `小米酒（祖靈甘露）`,
+        price: 45,
+        desc: `部落慶典祝福甘露，可在戰鬥中飲用大幅回復 +60 HP。`,
+        effectLabel: `+60 HP（行囊補給）`,
+        maxOwned: 9
+      },
+      {
+        id: `bead`,
+        category: `攻擊強化`,
+        name: `護身琉璃珠`,
+        price: 40,
+        desc: `彩繪太陽圖騰的傳統琉璃珠，永久提升神箭攻擊力 +10 ATK。`,
+        effectLabel: `攻擊力 +10 ATK`,
+        maxOwned: 3
+      },
+      {
+        id: `knife`,
+        category: `攻擊強化`,
+        name: `精鋼獵刀`,
+        price: 70,
+        desc: `部落鐵匠鍛造的勇士山刀，永久提升神箭攻擊力 +20 ATK。`,
+        effectLabel: `攻擊力 +20 ATK`,
+        maxOwned: 2
+      },
+      {
+        id: `feather`,
+        category: `祖靈復活`,
+        name: `祈福羽毛`,
+        price: 50,
+        desc: `血量歸零倒下時自動發動庇佑，原地復活並回復 50% HP。`,
+        effectLabel: `自動復活（回復 50% HP）`,
+        maxOwned: 3
+      },
+      {
+        id: `amulet`,
+        category: `祖靈復活`,
+        name: `祖靈護身符`,
+        price: 85,
+        desc: `織入祖靈之眼的護身符，倒下時自動完全復活至 100% HP。`,
+        effectLabel: `自動完全復活（100% HP）`,
+        maxOwned: 2
+      }
+    ];
+
+    /* ============================================================
+       4. HAND-DRAWN COLORED-PENCIL SVG ART GENERATORS
+       ============================================================ */
+    function getMonsterSvg(key) {
+      if (key === `boar`) {
+        return `<svg viewBox="0 0 180 160" width="100%" height="100%" filter="url(#pencil-sketch)">
+          <ellipse cx="92" cy="144" rx="54" ry="9" fill="var(--surface-container-high)" />
+          <!-- Legs -->
+          <path d="M56,112 L52,140 M76,114 L74,140 M108,114 L110,140 M126,112 L130,140" stroke="var(--pencil-fur-dark)" stroke-width="9" stroke-linecap="round" />
+          <!-- Body -->
+          <ellipse cx="92" cy="92" rx="48" ry="33" fill="var(--pencil-boar)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Spiky Mane -->
+          <path d="M46,72 L56,52 L68,64 L80,46 L94,62 L108,49 L118,65 L130,58 L134,74" fill="var(--pencil-fur-dark)" stroke="var(--on-surface)" stroke-width="2" stroke-linejoin="round" />
+          <!-- Head & Snout -->
+          <circle cx="52" cy="88" r="24" fill="var(--pencil-boar)" stroke="var(--on-surface)" stroke-width="2.4" />
+          <ellipse cx="28" cy="95" rx="11" ry="13" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.2" />
+          <circle cx="25" cy="93" r="2.2" fill="var(--on-surface)" />
+          <circle cx="31" cy="93" r="2.2" fill="var(--on-surface)" />
+          <!-- Curved Tusks -->
+          <path d="M32,102 Q20,86 27,76 Q34,86 38,98 Z" fill="var(--pencil-ivory)" stroke="var(--on-surface)" stroke-width="1.8" />
+          <!-- Angry Eye -->
+          <circle cx="48" cy="80" r="4" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.5" />
+          <circle cx="47" cy="80" r="1.5" fill="var(--on-surface)" />
+          <!-- Colored-pencil fur strokes -->
+          <path d="M84,84 L98,86 M90,94 L112,96 M78,103 L102,104" stroke="var(--pencil-fur-dark)" stroke-width="2" stroke-linecap="round" />
+        </svg>`;
+      }
+      if (key === `snake`) {
+        return `<svg viewBox="0 0 180 160" width="100%" height="100%" filter="url(#pencil-sketch)">
+          <ellipse cx="92" cy="144" rx="52" ry="9" fill="var(--surface-container-high)" />
+          <!-- Coiled Body -->
+          <ellipse cx="95" cy="126" rx="48" ry="15" fill="var(--pencil-snake)" stroke="var(--on-surface)" stroke-width="2.4" />
+          <ellipse cx="94" cy="108" rx="38" ry="13" fill="var(--pencil-snake)" stroke="var(--on-surface)" stroke-width="2.4" />
+          <path d="M74,98 Q62,64 78,44 Q94,30 80,58 Q74,78 96,98" fill="var(--pencil-snake)" stroke="var(--on-surface)" stroke-width="2.4" />
+          <!-- Diamond Pattern Scales -->
+          <polygon points="72,120 80,126 72,132 64,126" fill="var(--pencil-snake-gold)" stroke="var(--on-surface)" stroke-width="1.2" />
+          <polygon points="98,120 106,126 98,132 90,126" fill="var(--pencil-snake-gold)" stroke="var(--on-surface)" stroke-width="1.2" />
+          <polygon points="122,120 130,126 122,132 114,126" fill="var(--pencil-snake-gold)" stroke="var(--on-surface)" stroke-width="1.2" />
+          <polygon points="88,102 96,108 88,114 80,108" fill="var(--pencil-snake-gold)" stroke="var(--on-surface)" stroke-width="1.2" />
+          <!-- Triangular Viper Head -->
+          <polygon points="50,48 76,34 86,52 62,60" fill="var(--pencil-snake)" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" />
+          <!-- Forked Tongue -->
+          <path d="M51,53 L34,58 M34,58 L27,54 M34,58 L28,63" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Fierce Eye -->
+          <circle cx="66" cy="45" r="3.5" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.4" />
+          <line x1="66" y1="42" x2="66" y2="48" stroke="var(--on-surface)" stroke-width="1.5" />
+        </svg>`;
+      }
+      if (key === `bear`) {
+        return `<svg viewBox="0 0 180 160" width="100%" height="100%" filter="url(#pencil-sketch)">
+          <ellipse cx="92" cy="145" rx="52" ry="9" fill="var(--surface-container-high)" />
+          <!-- Bear Ears -->
+          <circle cx="66" cy="36" r="11" fill="var(--pencil-bear)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="116" cy="36" r="11" fill="var(--pencil-bear)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Massive Torso -->
+          <ellipse cx="91" cy="102" rx="42" ry="42" fill="var(--pencil-bear)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Arms & Claws -->
+          <path d="M54,84 Q34,96 42,114" fill="none" stroke="var(--pencil-bear)" stroke-width="14" stroke-linecap="round" />
+          <path d="M128,84 Q148,96 140,114" fill="none" stroke="var(--pencil-bear)" stroke-width="14" stroke-linecap="round" />
+          <path d="M36,114 L33,122 M42,116 L40,124 M48,114 L47,122" stroke="var(--pencil-ivory)" stroke-width="2.4" stroke-linecap="round" />
+          <!-- White V-Chest Crescent -->
+          <path d="M68,84 L91,106 L114,84 L106,79 L91,94 L76,79 Z" fill="var(--pencil-ivory)" stroke="var(--on-surface)" stroke-width="1.4" />
+          <!-- Head -->
+          <circle cx="91" cy="54" r="26" fill="var(--pencil-bear)" stroke="var(--on-surface)" stroke-width="2.4" />
+          <ellipse cx="91" cy="63" rx="12" ry="9" fill="var(--pencil-fur-mid)" />
+          <ellipse cx="91" cy="59" rx="5" ry="3.5" fill="var(--on-surface)" />
+          <!-- Eyes -->
+          <circle cx="80" cy="49" r="3" fill="var(--data-3)" />
+          <circle cx="102" cy="49" r="3" fill="var(--data-3)" />
+        </svg>`;
+      }
+      if (key === `leopard`) {
+        return `<svg viewBox="0 0 180 160" width="100%" height="100%" filter="url(#pencil-sketch)">
+          <ellipse cx="92" cy="144" rx="52" ry="8" fill="var(--surface-container-high)" />
+          <!-- Curling Tail -->
+          <path d="M128,104 Q164,96 156,64 Q150,48 138,58" fill="none" stroke="var(--pencil-leopard)" stroke-width="10" stroke-linecap="round" />
+          <path d="M128,104 Q164,96 156,64 Q150,48 138,58" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+          <!-- Sleek Body & Legs -->
+          <path d="M64,114 L58,140 M78,116 L76,140 M108,114 L110,140 M122,114 L126,140" stroke="var(--pencil-leopard)" stroke-width="8.5" stroke-linecap="round" />
+          <ellipse cx="92" cy="96" rx="40" ry="25" fill="var(--pencil-leopard)" stroke="var(--on-surface)" stroke-width="2.4" />
+          <!-- Clouded Spots -->
+          <ellipse cx="82" cy="92" rx="9" ry="6" fill="var(--pencil-fur-mid)" stroke="var(--on-surface)" stroke-width="1.6" />
+          <ellipse cx="106" cy="98" rx="10" ry="7" fill="var(--pencil-fur-mid)" stroke="var(--on-surface)" stroke-width="1.6" />
+          <!-- Head -->
+          <circle cx="52" cy="70" r="21" fill="var(--pencil-leopard)" stroke="var(--on-surface)" stroke-width="2.4" />
+          <polygon points="36,54 44,40 50,52" fill="var(--pencil-leopard)" stroke="var(--on-surface)" stroke-width="2" />
+          <polygon points="56,52 64,40 70,54" fill="var(--pencil-leopard)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Jade Eyes & Whiskers -->
+          <circle cx="44" cy="68" r="3.4" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.2" />
+          <circle cx="59" cy="68" r="3.4" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.2" />
+          <path d="M36,75 L22,72 M36,78 L22,80" stroke="var(--on-surface)" stroke-width="1.4" />
+        </svg>`;
+      }
+      // Stage 5: Ancestral Trial Spirit Guardian
+      return `<svg viewBox="0 0 180 160" width="100%" height="100%" filter="url(#pencil-sketch)">
+        <ellipse cx="90" cy="146" rx="48" ry="8" fill="var(--tertiary-container)" />
+        <!-- Spirit Aura Rings -->
+        <circle cx="90" cy="76" r="56" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="6 5" />
+        <!-- Woven Cloak -->
+        <path d="M52,138 L66,68 L114,68 L128,138 Z" fill="var(--pencil-spirit)" stroke="var(--on-surface)" stroke-width="2.4" />
+        <polygon points="90,82 104,104 90,126 76,104" fill="var(--primary)" stroke="var(--pencil-ivory)" stroke-width="2" />
+        <polygon points="90,92 97,104 90,116 83,104" fill="var(--data-3)" />
+        <!-- Totem Mask Head & Sun-Moon Crown -->
+        <path d="M62,40 L52,16 L76,30 L90,10 L104,30 L128,16 L118,40 Z" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="2" stroke-linejoin="round" />
+        <rect x="64" y="34" width="52" height="44" rx="14" fill="var(--pencil-ivory)" stroke="var(--on-surface)" stroke-width="2.4" />
+        <!-- Sun & Moon Forehead Marks -->
+        <circle cx="77" cy="46" r="5" fill="var(--primary)" />
+        <path d="M106,42 A5,5 0 1,0 106,50 A3.5,3.5 0 1,1 106,42 Z" fill="var(--tertiary)" />
+        <!-- Glowing Spirit Eyes -->
+        <polygon points="72,58 84,62 72,66" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.3" />
+        <polygon points="108,58 96,62 108,66" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.3" />
+        <path d="M78,71 L90,74 L102,71" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" />
+      </svg>`;
+    }
+
+    function getShopIconSvg(itemId) {
+      if (itemId === `water`) {
+        return `<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M24,6 C24,6 11,22 11,31 A13,13 0 0,0 37,31 C37,22 24,6 24,6 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.4" /><path d="M18,31 A6,6 0 0,0 24,37" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-linecap="round" /></svg>`;
+      }
+      if (itemId === `millet`) {
+        return `<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M18,8 L30,8 L28,15 L35,23 L33,40 L15,40 L13,23 L20,15 Z" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2.4" stroke-linejoin="round" /><path d="M16,28 L32,28" stroke="var(--primary)" stroke-width="2.4" /></svg>`;
+      }
+      if (itemId === `bead`) {
+        return `<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" /><polygon points="24,14 32,24 24,34 16,24" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.6" /><circle cx="24" cy="24" r="3" fill="var(--tertiary)" /></svg>`;
+      }
+      if (itemId === `knife`) {
+        return `<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M12,36 L20,28 M18,26 L36,8 L38,16 L24,30 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" /><path d="M9,39 L15,33" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" /></svg>`;
+      }
+      if (itemId === `feather`) {
+        return `<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M12,38 C16,22 26,12 38,9 C36,22 28,32 14,36" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.3" /><line x1="10" y1="40" x2="35" y2="12" stroke="var(--secondary)" stroke-width="2.2" stroke-linecap="round" /></svg>`;
+      }
+      return `<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><polygon points="24,6 39,24 24,42 9,24" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2.4" /><polygon points="24,14 32,24 24,34 16,24" fill="var(--primary)" /><circle cx="24" cy="24" r="3.5" fill="var(--surface-paper)" /></svg>`;
+    }
+
+    /* ============================================================
+       5. WEB AUDIO SYNTHESIS (Hunting Flute & Sacred Arrow Sound)
+       ============================================================ */
+    let audioCtx = null;
+
+    function playSoundEffect(type) {
+      if (!gameState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (type === `correct`) {
+          // Pentatonic hunting flute melody + arrow twang
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = `sine`;
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.08 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.24);
+          });
+        } else if (type === `wrong`) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === `buy` || type === `heal`) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {
+        // Audio gracefully ignored if blocked
+      }
+    }
+
+    /* ============================================================
+       6. GAME STATE & PERSISTENCE
+       ============================================================ */
+    function createInitialState() {
+      return {
+        mode: `battle`, // 'battle' | 'workshop' | 'summary'
+        soundEnabled: true,
+        codexOpen: false,
+        stageIndex: 0, // 0..4
+        clearedStages: [],
+        heroHp: 100,
+        heroMaxHp: 100,
+        baseAtk: 25,
+        coins: 15,
+        streak: 0,
+        maxStreak: 0,
+        totalCorrect: 0,
+        totalWrong: 0,
+        monsterHp: STAGES[0].maxHp,
+        inventory: {
+          water: 0,
+          millet: 0,
+          bead: 0,
+          knife: 0,
+          feather: 0,
+          amulet: 0
+        },
+        // Track per-word encounters & accuracy across all 20 words
+        wordStats: {}, // { [wordId]: { seen: bool, correct: int, wrong: int } }
+        // Current stage question queue & active question
+        stageQueue: [1, 2, 3, 4],
+        stageWrongPool: [],
+        stageQuestionNum: 1,
+        currentWordId: 1,
+        currentOptions: [], // array of option strings
+        turnResolved: false,
+        lastTurnOutcome: null, // { correct, chosen, answer, message, detail, revivedMsg }
+        battleOutcome: null // null | 'victory' | 'defeat'
+      };
+    }
+
+    let gameState = createInitialState();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function getHeroAtk() {
+      return gameState.baseAtk + (gameState.inventory.bead * 10) + (gameState.inventory.knife * 20);
+    }
+
+    function getWordById(id) {
+      return VOCAB_BANK.find(function (w) { return w.id === id; }) || VOCAB_BANK[0];
+    }
+
+    function buildOptionsForWord(wordObj) {
+      return shuffleArray([wordObj.meaning].concat(wordObj.distractors));
+    }
+
+    function setupStage(index, preserveHero) {
+      const stage = STAGES[index];
+      gameState.stageIndex = index;
+      gameState.monsterHp = stage.maxHp;
+      gameState.stageQueue = shuffleArray(stage.wordIds);
+      gameState.stageWrongPool = [];
+      gameState.stageQuestionNum = 1;
+      gameState.turnResolved = false;
+      gameState.lastTurnOutcome = null;
+      gameState.battleOutcome = null;
+      gameState.mode = `battle`;
+
+      if (!preserveHero) {
+        gameState.heroHp = gameState.heroMaxHp;
+      }
+
+      const nextWordId = gameState.stageQueue.shift();
+      const wordObj = getWordById(nextWordId);
+      gameState.currentWordId = nextWordId;
+      gameState.currentOptions = buildOptionsForWord(wordObj);
+    }
+
+    async function saveAppProgress() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(gameState);
+        }
+      } catch (err) {
+        // Ignore persistence errors gracefully
+      }
+    }
+
+    /* ============================================================
+       7. RENDERING FUNCTIONS (DOM Null-Guarded)
+       ============================================================ */
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function renderAll() {
+      renderHud();
+      renderStageMap();
+      renderCodex();
+
+      const battleEl = document.getElementById(`view-battle`);
+      const shopEl = document.getElementById(`view-workshop`);
+      const summaryEl = document.getElementById(`view-summary`);
+
+      if (battleEl) battleEl.classList.toggle(`is-hidden`, gameState.mode !== `battle`);
+      if (shopEl) shopEl.classList.toggle(`is-hidden`, gameState.mode !== `workshop`);
+      if (summaryEl) summaryEl.classList.toggle(`is-hidden`, gameState.mode !== `summary`);
+
+      if (gameState.mode === `battle`) {
+        renderBattleView();
+      } else if (gameState.mode === `workshop`) {
+        renderWorkshopView();
+      } else if (gameState.mode === `summary`) {
+        renderSummaryView();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderHud() {
+      const hpPct = Math.max(0, Math.min(100, Math.round((gameState.heroHp / gameState.heroMaxHp) * 100)));
+      setText(`hud-hp`, `${gameState.heroHp} / ${gameState.heroMaxHp}`);
+      const hudHpBar = document.getElementById(`hud-hp-bar`);
+      if (hudHpBar) {
+        hudHpBar.style.width = `${hpPct}%`;
+        hudHpBar.classList.toggle(`is-low`, hpPct <= 30);
+        hudHpBar.classList.toggle(`is-mid`, hpPct > 30 && hpPct <= 60);
+      }
+
+      const reviveParts = [];
+      if (gameState.inventory.amulet > 0) reviveParts.push(`護身符×${gameState.inventory.amulet}`);
+      if (gameState.inventory.feather > 0) reviveParts.push(`祈福羽×${gameState.inventory.feather}`);
+      setText(`hud-revive-status`, reviveParts.length > 0 ? `庇佑：${reviveParts.join(`、`)}` : `尚無復活道具`);
+
+      setText(`hud-coins`, `${gameState.coins} 枚`);
+      setText(`hud-atk`, `${getHeroAtk()}`);
+      setText(`hud-streak`, `連擊數：${gameState.streak}`);
+      setText(`hud-stage`, `第 ${gameState.stageIndex + 1} / ${STAGES.length} 關`);
+
+      const masteredCount = Object.keys(gameState.wordStats).filter(function (id) {
+        return gameState.wordStats[id] && gameState.wordStats[id].correct > 0;
+      }).length;
+      setText(`hud-mastered`, `已掌握 ${masteredCount} / 20 詞`);
+
+      const seenCount = Object.keys(gameState.wordStats).filter(function (id) {
+        return gameState.wordStats[id] && gameState.wordStats[id].seen;
+      }).length;
+      setText(`codex-count`, `${seenCount}`);
+      setText(`sound-label`, gameState.soundEnabled ? `獵笛音效：開` : `獵笛音效：關`);
+    }
+
+    function renderStageMap() {
+      const container = document.getElementById(`stage-map`);
+      if (!container) return;
+
+      container.innerHTML = STAGES.map(function (st, idx) {
+        const isCleared = gameState.clearedStages.indexOf(st.id) !== -1;
+        const isCurrent = idx === gameState.stageIndex && gameState.mode !== `summary`;
+        const cls = isCleared ? `stage-node is-cleared` : (isCurrent ? `stage-node is-current` : `stage-node`);
+        const statusText = isCleared ? `已過關` : (isCurrent ? `挑戰中` : `第 ${st.id} 關`);
+        return `<div class="${cls}">
+          <span class="stage-node-badge">${statusText}</span>
+          <span class="stage-node-name">${st.name}</span>
+          <span class="stage-node-sub">${st.place}</span>
+        </div>`;
+      }).join(``);
+    }
+
+    function renderBattleView() {
+      const stage = STAGES[gameState.stageIndex];
+      const wordObj = getWordById(gameState.currentWordId);
+
+      setText(`battle-stage-tag`, `第 ${stage.id} 關 · ${stage.place}`);
+      setText(`battle-monster-atk`, `怪物反擊力：${stage.atk} HP`);
+
+      // Hero & Monster HP on stage
+      const heroPct = Math.max(0, Math.min(100, Math.round((gameState.heroHp / gameState.heroMaxHp) * 100)));
+      setText(`stage-hero-hp`, `${gameState.heroHp} / ${gameState.heroMaxHp}`);
+      const heroBar = document.getElementById(`stage-hero-bar`);
+      if (heroBar) {
+        heroBar.style.width = `${heroPct}%`;
+        heroBar.classList.toggle(`is-low`, heroPct <= 30);
+        heroBar.classList.toggle(`is-mid`, heroPct > 30 && heroPct <= 60);
+      }
+
+      const monPct = Math.max(0, Math.min(100, Math.round((gameState.monsterHp / stage.maxHp) * 100)));
+      setText(`stage-monster-name`, stage.fullTitle);
+      setText(`stage-monster-hp`, `${gameState.monsterHp} / ${stage.maxHp}`);
+      const monBar = document.getElementById(`stage-monster-bar`);
+      if (monBar) monBar.style.width = `${monPct}%`;
+
+      const monActor = document.getElementById(`monster-actor`);
+      if (monActor && monActor.dataset.monsterKey !== stage.monsterKey) {
+        monActor.innerHTML = getMonsterSvg(stage.monsterKey);
+        monActor.dataset.monsterKey = stage.monsterKey;
+      }
+
+      // Pouch buttons
+      setText(`pouch-water-count`, `×${gameState.inventory.water}`);
+      setText(`pouch-millet-count`, `×${gameState.inventory.millet}`);
+      const btnWater = document.getElementById(`btn-use-water`);
+      const btnMillet = document.getElementById(`btn-use-millet`);
+      if (btnWater) btnWater.disabled = gameState.inventory.water <= 0 || gameState.heroHp >= gameState.heroMaxHp;
+      if (btnMillet) btnMillet.disabled = gameState.inventory.millet <= 0 || gameState.heroHp >= gameState.heroMaxHp;
+
+      const passivesEl = document.getElementById(`pouch-passives`);
+      if (passivesEl) {
+        const gear = [];
+        if (gameState.inventory.bead > 0) gear.push(`🔮 琉璃珠×${gameState.inventory.bead}`);
+        if (gameState.inventory.knife > 0) gear.push(`🗡️ 獵刀×${gameState.inventory.knife}`);
+        if (gameState.inventory.feather > 0) gear.push(`🪶 祈福羽×${gameState.inventory.feather}`);
+        if (gameState.inventory.amulet > 0) gear.push(`🛡️ 護身符×${gameState.inventory.amulet}`);
+        passivesEl.textContent = gear.length > 0 ? gear.join(` · `) : `尚未裝備工坊寶物`;
+      }
+
+      // Question text with highlighted Amis word
+      setText(`q-category`, `詞彙主題 · ${wordObj.category}`);
+      setText(`q-counter`, `本關第 ${gameState.stageQuestionNum} 題`);
+      const qTextEl = document.getElementById(`q-text`);
+      if (qTextEl) {
+        qTextEl.innerHTML = wordObj.question.replace(
+          `「${wordObj.word}」`,
+          `「<span class="amis-highlight">${wordObj.word}</span>」`
+        );
+      }
+
+      // Options
+      const optionsGrid = document.getElementById(`options-grid`);
+      if (optionsGrid) {
+        const letters = [`A`, `B`, `C`, `D`];
+        optionsGrid.innerHTML = gameState.currentOptions.map(function (opt, idx) {
+          let cls = `option-btn`;
+          if (gameState.turnResolved && gameState.lastTurnOutcome) {
+            if (opt === wordObj.meaning) {
+              cls += ` is-correct`;
+            } else if (opt === gameState.lastTurnOutcome.chosen && !gameState.lastTurnOutcome.correct) {
+              cls += ` is-wrong`;
+            }
+          }
+          const safeOpt = opt.replace(/"/g, `&quot;`);
+          return `<button type="button" class="${cls}" ${gameState.turnResolved ? `disabled` : ``} onclick="submitAnswer(${idx})">
+            <span class="option-key">${letters[idx]}</span>
+            <span>${safeOpt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      // Feedback box
+      const fbBox = document.getElementById(`feedback-box`);
+      if (fbBox) {
+        if (!gameState.turnResolved || !gameState.lastTurnOutcome) {
+          fbBox.classList.add(`is-hidden`);
+        } else {
+          const out = gameState.lastTurnOutcome;
+          fbBox.classList.remove(`is-hidden`, `is-win`, `is-loss`, `is-blessing`);
+          if (out.revivedMsg) {
+            fbBox.classList.add(`is-blessing`);
+          } else {
+            fbBox.classList.add(out.correct ? `is-win` : `is-loss`);
+          }
+          setText(`feedback-title`, out.title);
+          setText(`feedback-detail`, out.detail);
+
+          const nextBtn = document.getElementById(`btn-next-turn`);
+          if (nextBtn) {
+            if (gameState.monsterHp <= 0) {
+              nextBtn.textContent = gameState.stageIndex === STAGES.length - 1
+                ? `🎉 完成最終試煉！查看成績結算`
+                : `🏆 勝利！進入部落工坊補給`;
+            } else if (gameState.heroHp <= 0) {
+              nextBtn.textContent = `查看試煉結果`;
+            } else {
+              nextBtn.textContent = `繼續下一擊`;
+            }
+          }
+        }
+      }
+    }
+
+    function renderWorkshopView() {
+      const stage = STAGES[gameState.stageIndex];
+      const nextStage = STAGES[gameState.stageIndex + 1];
+
+      setText(`workshop-heading`, `擊退了「${stage.fullTitle}」！歡迎來到部落工坊`);
+      setText(`workshop-sub`, `下一關將面對「${nextStage.fullTitle}」（HP ${nextStage.maxHp} · 反擊力 ${nextStage.atk}），快用金幣強化自己吧！`);
+      setText(`workshop-coins-badge`, `目前金幣：${gameState.coins} 枚`);
+
+      const nextBtn = document.getElementById(`btn-next-stage`);
+      if (nextBtn) {
+        nextBtn.innerHTML = `<span>出發挑戰第 ${nextStage.id} 關：${nextStage.name}</span><i data-lucide="arrow-right" aria-hidden="true"></i>`;
+      }
+
+      const shopGrid = document.getElementById(`shop-grid`);
+      if (!shopGrid) return;
+
+      shopGrid.innerHTML = SHOP_ITEMS.map(function (item) {
+        const owned = gameState.inventory[item.id] || 0;
+        const isMaxed = owned >= item.maxOwned;
+        const canAfford = gameState.coins >= item.price;
+        const disabled = isMaxed || !canAfford;
+
+        let btnText = `購買 (${item.price} 金幣)`;
+        if (isMaxed) btnText = `已達攜帶上限 (${owned}/${item.maxOwned})`;
+        else if (!canAfford) btnText = `金幣不足 (${item.price})`;
+
+        const quickHealBtn = (item.id === `water` || item.id === `millet`) && owned > 0 && gameState.heroHp < gameState.heroMaxHp
+          ? `<button type="button" class="btn btn-tertiary" onclick="useHealItem('${item.id}', true)">立即飲用</button>`
+          : ``;
+
+        return `<article class="shop-card">
+          <div class="shop-card-top">
+            <div class="shop-icon-box">${getShopIconSvg(item.id)}</div>
+            <div>
+              <span class="shop-cat">${item.category} · 已擁有 ${owned}</span>
+              <h3 class="shop-name">${item.name}</h3>
+              <p class="shop-desc">${item.desc}</p>
+            </div>
+          </div>
+          <div class="shop-card-footer">
+            <div>
+              <div class="price-tag">${item.price} 貝珠金幣</div>
+              <div style="font-size:0.76rem; color:var(--tertiary); font-weight:600;">${item.effectLabel}</div>
+            </div>
+            <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+              ${quickHealBtn}
+              <button type="button" class="btn btn-primary" ${disabled ? `disabled` : ``} onclick="buyShopItem('${item.id}')">${btnText}</button>
+            </div>
+          </div>
+        </article>`;
+      }).join(``);
+    }
+
+    function renderSummaryView() {
+      const isWin = gameState.battleOutcome === `victory`;
+      const totalAns = gameState.totalCorrect + gameState.totalWrong;
+      const accuracy = totalAns > 0 ? Math.round((gameState.totalCorrect / totalAns) * 100) : 0;
+
+      let titleBadge = `見習小勇士`;
+      if (isWin && accuracy >= 90) titleBadge = `傳說海岸神箭大勇士`;
+      else if (isWin && accuracy >= 75) titleBadge = `榮耀部落獵笛守護者`;
+      else if (isWin) titleBadge = `勇敢通關小勇士`;
+
+      const heroEl = document.getElementById(`summary-hero`);
+      if (heroEl) {
+        if (isWin) {
+          heroEl.innerHTML = `
+            <span class="badge-emerald">五關全數制霸 · 試煉通過</span>
+            <h2 style="margin:var(--space-sm) 0; font-family:var(--font-headline); font-size:var(--display-size); color:var(--primary);">
+              🎉 恭喜獲得稱號：「${titleBadge}」
+            </h2>
+            <p class="subtitle">你用海岸阿美語的智慧，吹響獵笛並通過了祖靈試煉守護神的考驗！</p>
+          `;
+        } else {
+          const stage = STAGES[gameState.stageIndex];
+          heroEl.innerHTML = `
+            <span class="badge-ochre">試煉暫停 · 第 ${stage.id} 關「${stage.fullTitle}」</span>
+            <h2 style="margin:var(--space-sm) 0; font-family:var(--font-headline); font-size:var(--display-size); color:var(--error);">
+              小勇士體力耗盡，先回部落休息吧！
+            </h2>
+            <p class="subtitle">沒關係！看看下方單字表複習錯題，隨時可以滿血再戰「${stage.fullTitle}」。</p>
+          `;
+        }
+      }
+
+      const statsEl = document.getElementById(`summary-stats`);
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="arch-card is-featured">
+            <span class="hud-label">答題正確率</span>
+            <div class="hud-value">${accuracy}%</div>
+            <span class="hud-sub">答對 ${gameState.totalCorrect} 題 / 答錯 ${gameState.totalWrong} 題</span>
+          </div>
+          <div class="arch-card">
+            <span class="hud-label">最高連擊數</span>
+            <div class="hud-value">${gameState.maxStreak} 連擊</div>
+            <span class="hud-sub">連續答對發揮神箭威力</span>
+          </div>
+          <div class="arch-card">
+            <span class="hud-label">擊敗守護魔物</span>
+            <div class="hud-value">${gameState.clearedStages.length} / 5 關</div>
+            <span class="hud-sub">最終攻擊力 ${getHeroAtk()} ATK</span>
+          </div>
+          <div class="arch-card">
+            <span class="hud-label">剩餘貝珠金幣</span>
+            <div class="hud-value">${gameState.coins} 枚</div>
+            <span class="hud-sub">剩餘生命值 ${gameState.heroHp} HP</span>
+          </div>
+        `;
+      }
+
+      const tbody = document.getElementById(`summary-word-tbody`);
+      if (tbody) {
+        tbody.innerHTML = VOCAB_BANK.map(function (w) {
+          const st = gameState.wordStats[w.id];
+          let statusBadge = `<span class="badge-ochre">尚未遭遇</span>`;
+          if (st && st.correct > 0 && st.wrong === 0) {
+            statusBadge = `<span class="badge-emerald">一次答對 ✓</span>`;
+          } else if (st && st.correct > 0 && st.wrong > 0) {
+            statusBadge = `<span class="badge-ochre">修正後掌握</span>`;
+          } else if (st && st.wrong > 0) {
+            statusBadge = `<span style="color:var(--error); font-weight:700;">需加強複習</span>`;
+          }
+          return `<tr>
+            <td style="font-family:var(--font-mono);">${w.id}</td>
+            <td style="font-family:var(--font-headline); font-size:1.12rem; font-weight:700; color:var(--primary);">${w.word}</td>
+            <td style="font-weight:700;">${w.meaning}</td>
+            <td>${w.category}</td>
+            <td>${statusBadge}</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      const actionsEl = document.getElementById(`summary-actions`);
+      if (actionsEl) {
+        const retryBtn = !isWin
+          ? `<button type="button" class="btn btn-primary" onclick="retryCurrentStage()">🔄 回復滿血，重新挑戰第 ${gameState.stageIndex + 1} 關</button>`
+          : ``;
+        actionsEl.innerHTML = `
+          ${retryBtn}
+          <button type="button" class="btn ${isWin ? `btn-primary` : `btn-secondary`}" onclick="restartFullGame()">✨ 從第 1 關重新冒險</button>
+          <button type="button" class="btn btn-tertiary" onclick="exportSummaryCsv()">📥 下載學習成績單 (.csv)</button>
+        `;
+      }
+    }
+
+    function renderCodex() {
+      const panel = document.getElementById(`codex-panel`);
+      const grid = document.getElementById(`codex-grid`);
+      if (!panel || !grid) return;
+
+      panel.classList.toggle(`is-hidden`, !gameState.codexOpen);
+      if (!gameState.codexOpen) return;
+
+      grid.innerHTML = VOCAB_BANK.map(function (w) {
+        const st = gameState.wordStats[w.id];
+        const unlocked = st && st.seen;
+        if (!unlocked) {
+          return `<div class="codex-item is-locked">
+            <div>
+              <div class="codex-word">${w.word}</div>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant);">尚未於試煉遭遇</div>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.8rem;">???</span>
+          </div>`;
+        }
+        return `<div class="codex-item">
+          <div>
+            <div class="codex-word">${w.word}</div>
+            <div style="font-size:0.74rem; color:var(--tertiary);">${w.category}</div>
+          </div>
+          <span class="codex-meaning">${w.meaning}</span>
+        </div>`;
+      }).join(``);
+    }
+
+    /* ============================================================
+       8. INTERACTIVE COMBAT & ANIMATION HANDLERS (Hoisted Functions)
+       ============================================================ */
+    function triggerBattleAnimation(isCorrect, dmgValue) {
+      const heroEl = document.getElementById(`hero-actor`);
+      const monEl = document.getElementById(`monster-actor`);
+      const fxLayer = document.getElementById(`fx-layer`);
+      const arrowEl = document.getElementById(`fx-arrow`);
+      const fluteEl = document.getElementById(`fx-flute`);
+
+      if (isCorrect) {
+        if (heroEl) {
+          heroEl.classList.remove(`hero-shoot`);
+          void heroEl.offsetWidth;
+          heroEl.classList.add(`hero-shoot`);
+        }
+        if (fluteEl) {
+          fluteEl.classList.remove(`is-playing`);
+          void fluteEl.offsetWidth;
+          fluteEl.classList.add(`is-playing`);
+        }
+        if (arrowEl) {
+          arrowEl.classList.remove(`is-firing`);
+          void arrowEl.offsetWidth;
+          arrowEl.classList.add(`is-firing`);
+        }
+        if (monEl) {
+          monEl.classList.remove(`monster-hit`);
+          void monEl.offsetWidth;
+          monEl.classList.add(`monster-hit`);
+        }
+        if (fxLayer) {
+          const pop = document.createElement(`div`);
+          pop.className = `float-dmg is-monster`;
+          pop.textContent = `-${dmgValue} HP`;
+          fxLayer.appendChild(pop);
+          setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 950);
+        }
+      } else {
+        if (monEl) {
+          monEl.classList.remove(`monster-lunge`);
+          void monEl.offsetWidth;
+          monEl.classList.add(`monster-lunge`);
+        }
+        if (heroEl) {
+          heroEl.classList.remove(`hero-hurt`);
+          void heroEl.offsetWidth;
+          heroEl.classList.add(`hero-hurt`);
+        }
+        if (fxLayer) {
+          const pop = document.createElement(`div`);
+          pop.className = `float-dmg is-hero`;
+          pop.textContent = `-${dmgValue} HP`;
+          fxLayer.appendChild(pop);
+          setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 950);
+        }
+      }
+    }
+
+    function submitAnswer(optionIdx) {
+      if (gameState.turnResolved || gameState.mode !== `battle`) return;
+
+      const stage = STAGES[gameState.stageIndex];
+      const wordObj = getWordById(gameState.currentWordId);
+      const chosen = gameState.currentOptions[optionIdx];
+      const isCorrect = chosen === wordObj.meaning;
+
+      if (!gameState.wordStats[wordObj.id]) {
+        gameState.wordStats[wordObj.id] = { seen: true, correct: 0, wrong: 0 };
+      }
+      gameState.wordStats[wordObj.id].seen = true;
+      gameState.turnResolved = true;
+
+      if (isCorrect) {
+        gameState.streak += 1;
+        if (gameState.streak > gameState.maxStreak) gameState.maxStreak = gameState.streak;
+        gameState.totalCorrect += 1;
+        gameState.wordStats[wordObj.id].correct += 1;
+
+        const comboBonus = gameState.streak >= 3 ? 5 : 0;
+        const dmg = getHeroAtk() + comboBonus;
+        const coinGain = 15 + (gameState.streak >= 2 ? 5 : 0);
+
+        gameState.monsterHp = Math.max(0, gameState.monsterHp - dmg);
+        gameState.coins += coinGain;
+
+        playSoundEffect(`correct`);
+        triggerBattleAnimation(true, dmg);
+
+        let clearText = ``;
+        if (gameState.monsterHp <= 0) {
+          gameState.coins += stage.clearBonus;
+          if (gameState.clearedStages.indexOf(stage.id) === -1) {
+            gameState.clearedStages.push(stage.id);
+          }
+          clearText = `「${stage.fullTitle}」已被擊退！額外獲得過關獎賞 +${stage.clearBonus} 金幣！`;
+        }
+
+        gameState.lastTurnOutcome = {
+          correct: true,
+          chosen: chosen,
+          revivedMsg: null,
+          title: `🎯 答對了！「${wordObj.word}」就是「${wordObj.meaning}」！`,
+          detail: `吹奏獵笛並射出神箭造成 ${dmg} 點傷害${comboBonus > 0 ? `（含連擊 +${comboBonus}）` : ``}，獲得 +${coinGain} 貝珠金幣。${clearText}`
+        };
+      } else {
+        gameState.streak = 0;
+        gameState.totalWrong += 1;
+        gameState.wordStats[wordObj.id].wrong += 1;
+        if (gameState.stageWrongPool.indexOf(wordObj.id) === -1) {
+          gameState.stageWrongPool.push(wordObj.id);
+        }
+
+        const dmg = stage.atk;
+        gameState.heroHp = Math.max(0, gameState.heroHp - dmg);
+
+        playSoundEffect(`wrong`);
+        triggerBattleAnimation(false, dmg);
+
+        let revivedMsg = null;
+        if (gameState.heroHp <= 0) {
+          if (gameState.inventory.amulet > 0) {
+            gameState.inventory.amulet -= 1;
+            gameState.heroHp = gameState.heroMaxHp;
+            revivedMsg = `✨ 祖靈護身符發動！小勇士奇蹟復活並完全回復至 ${gameState.heroHp} HP！`;
+          } else if (gameState.inventory.feather > 0) {
+            gameState.inventory.feather -= 1;
+            gameState.heroHp = Math.ceil(gameState.heroMaxHp * 0.5);
+            revivedMsg = `🪶 祈福羽毛發動！祖靈庇佑原地復活，回復至 ${gameState.heroHp} HP！`;
+          }
+        }
+
+        gameState.lastTurnOutcome = {
+          correct: false,
+          chosen: chosen,
+          revivedMsg: revivedMsg,
+          title: revivedMsg
+            ? `💥 受到 ${dmg} 點傷害，但觸發祖靈復活奇蹟！`
+            : `💥 答錯了！被「${stage.fullTitle}」反擊扣除 ${dmg} HP`,
+          detail: `正確答案：海岸阿美語「${wordObj.word}」的意思是「${wordObj.meaning}」。${revivedMsg ? revivedMsg : `記住這個單字，下一箭一定能射中！`}`
+        };
+      }
+
+      renderAll();
+      saveAppProgress();
+    }
+
+    function nextTurn() {
+      if (!gameState.turnResolved) return;
+
+      if (gameState.monsterHp <= 0) {
+        if (gameState.stageIndex === STAGES.length - 1) {
+          gameState.battleOutcome = `victory`;
+          gameState.mode = `summary`;
+        } else {
+          gameState.mode = `workshop`;
+        }
+        renderAll();
+        saveAppProgress();
+        return;
+      }
+
+      if (gameState.heroHp <= 0) {
+        gameState.battleOutcome = `defeat`;
+        gameState.mode = `summary`;
+        renderAll();
+        saveAppProgress();
+        return;
+      }
+
+      // Draw next question: stage queue -> missed words in this stage -> random from 20 bank
+      let nextWordId;
+      if (gameState.stageQueue.length > 0) {
+        nextWordId = gameState.stageQueue.shift();
+      } else if (gameState.stageWrongPool.length > 0) {
+        nextWordId = gameState.stageWrongPool.shift();
+      } else {
+        const candidates = VOCAB_BANK.filter(function (w) { return w.id !== gameState.currentWordId; });
+        nextWordId = candidates[Math.floor(Math.random() * candidates.length)].id;
+      }
+
+      const wordObj = getWordById(nextWordId);
+      gameState.currentWordId = nextWordId;
+      gameState.currentOptions = buildOptionsForWord(wordObj);
+      gameState.stageQuestionNum += 1;
+      gameState.turnResolved = false;
+      gameState.lastTurnOutcome = null;
+
+      renderAll();
+      saveAppProgress();
+    }
+
+    /* ============================================================
+       9. SHOP, POUCH, CODEX, RESET & EXPORT HANDLERS
+       ============================================================ */
+    function buyShopItem(itemId) {
+      const item = SHOP_ITEMS.find(function (it) { return it.id === itemId; });
+      if (!item) return;
+
+      const owned = gameState.inventory[itemId] || 0;
+      if (owned >= item.maxOwned || gameState.coins < item.price) return;
+
+      gameState.coins -= item.price;
+      gameState.inventory[itemId] = owned + 1;
+      playSoundEffect(`buy`);
+
+      const toast = document.getElementById(`shop-toast`);
+      if (toast) {
+        toast.classList.remove(`is-hidden`);
+        toast.innerHTML = `<p class="feedback-title">🛍️ 已購買「${item.name}」！</p><p class="feedback-detail">${item.effectLabel}（剩餘金幣：${gameState.coins} 枚）</p>`;
+      }
+
+      renderAll();
+      saveAppProgress();
+    }
+
+    function useHealItem(itemId, fromShop) {
+      if ((gameState.inventory[itemId] || 0) <= 0) return;
+      if (gameState.heroHp >= gameState.heroMaxHp) return;
+
+      const healAmount = itemId === `millet` ? 60 : 30;
+      const itemName = itemId === `millet` ? `小米酒（祖靈甘露）` : `山泉水`;
+      const before = gameState.heroHp;
+      gameState.inventory[itemId] -= 1;
+      gameState.heroHp = Math.min(gameState.heroMaxHp, gameState.heroHp + healAmount);
+      const gained = gameState.heroHp - before;
+
+      playSoundEffect(`heal`);
+
+      if (fromShop) {
+        const toast = document.getElementById(`shop-toast`);
+        if (toast) {
+          toast.classList.remove(`is-hidden`);
+          toast.innerHTML = `<p class="feedback-title">💚 飲用了「${itemName}」！</p><p class="feedback-detail">回復了 ${gained} HP，目前生命值：${gameState.heroHp} / ${gameState.heroMaxHp}</p>`;
+        }
+      }
+
+      renderAll();
+      saveAppProgress();
+    }
+
+    function proceedToNextStage() {
+      const toast = document.getElementById(`shop-toast`);
+      if (toast) toast.classList.add(`is-hidden`);
+
+      const nextIndex = Math.min(STAGES.length - 1, gameState.stageIndex + 1);
+      setupStage(nextIndex, true);
+      renderAll();
+      saveAppProgress();
+    }
+
+    function retryCurrentStage() {
+      setupStage(gameState.stageIndex, false);
+      renderAll();
+      saveAppProgress();
+    }
+
+    function restartFullGame() {
+      const keepSound = gameState.soundEnabled;
+      gameState = createInitialState();
+      gameState.soundEnabled = keepSound;
+      setupStage(0, false);
+      renderAll();
+      saveAppProgress();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.innerHTML = `<span>再按一次確認重來</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>重新冒險</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>重新冒險</span>`;
+      restartFullGame();
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      renderHud();
+      saveAppProgress();
+    }
+
+    function toggleCodex() {
+      gameState.codexOpen = !gameState.codexOpen;
+      renderCodex();
+      saveAppProgress();
+    }
+
+    function exportSummaryCsv() {
+      const rows = [`題號,海岸阿美語,中文意思,類別,答對次數,答錯次數`];
+      VOCAB_BANK.forEach(function (w) {
+        const st = gameState.wordStats[w.id] || { correct: 0, wrong: 0 };
+        rows.push(`${w.id},"${w.word}","${w.meaning}","${w.category}",${st.correct},${st.wrong}`);
+      });
+      const csvContent = `\uFEFF` + rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `海岸阿美語RPG學習結算.csv`
+        });
+      }
+    }
+
+    /* Keyboard shortcuts 1-4 for options, Enter/Space for Next Turn */
+    document.addEventListener(`keydown`, function (e) {
+      if (gameState.mode !== `battle`) return;
+      if (!gameState.turnResolved) {
+        if (e.key === `1`) submitAnswer(0);
+        else if (e.key === `2`) submitAnswer(1);
+        else if (e.key === `3`) submitAnswer(2);
+        else if (e.key === `4`) submitAnswer(3);
+      } else if (e.key === `Enter`) {
+        nextTurn();
+      }
+    });
+
+    /* ============================================================
+       10. INITIALIZATION WITH GEMINI NOTEBOOK SHIM API
+       ============================================================ */
+    async function initApp() {
+      setupStage(0, false);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && typeof saved.stageIndex === `number`) {
+            gameState = Object.assign(createInitialState(), saved);
+            if (!Array.isArray(gameState.currentOptions) || gameState.currentOptions.length !== 4) {
+              gameState.currentOptions = buildOptionsForWord(getWordById(gameState.currentWordId));
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to fresh state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
